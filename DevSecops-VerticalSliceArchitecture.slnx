@@ -1,0 +1,18 @@
+<Solution>
+  <Folder Name="/0.Domain/">
+    <Project Path="Domain/Domain.csproj" />
+  </Folder>
+  <Folder Name="/1.Presentation/">
+    <Project Path="DevSecops-VerticalSliceArchitecture/DevSecops-VerticalSliceArchitecture.csproj" />
+  </Folder>
+  <Folder Name="/2.Infrastructure/">
+    <Project Path="Database/Database.Infrastructure.csproj" />
+    <Project Path="Infrastructure.Database.SqlServer/Infrastructure.Database.SqlServer.sqlproj">
+      <Build />
+      <Deploy />
+    </Project>
+  </Folder>
+  <Folder Name="/99.Tools/">
+    <Project Path="Tools.Database/Database.Tools.csproj" />
+  </Folder>
+</Solution>

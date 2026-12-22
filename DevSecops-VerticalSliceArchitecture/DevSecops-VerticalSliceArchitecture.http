@@ -1,0 +1,6 @@
+@DevSecops_VerticalSliceArchitecture_HostAddress = http://localhost:5182
+
+GET {{DevSecops_VerticalSliceArchitecture_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
