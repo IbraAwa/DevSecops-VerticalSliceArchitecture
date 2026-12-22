@@ -2,6 +2,14 @@
 
 public class Employee
 {
+    public Employee(int id, string firstname, int age, string email)
+    {
+        Id = id;
+        Firstname = firstname;
+        Age = age;
+        Email = email;
+    }
+
     private Employee(string firstname, int age, string email)
     {
         Firstname = firstname;

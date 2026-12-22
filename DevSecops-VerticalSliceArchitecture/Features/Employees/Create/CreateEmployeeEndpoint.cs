@@ -12,7 +12,7 @@ namespace DevSecops_VerticalSliceArchitecture.Features.Employees.Create;
 // D : Delete
 
 [ApiController]
-[Route("Employee")]
+[Route(EmployeeRoute.Route)]
 public class CreateEmployeeEndpoint : ControllerBase
 {
     private readonly ICreateEmployeeHandler _handler;

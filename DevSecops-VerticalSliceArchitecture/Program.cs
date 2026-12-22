@@ -1,5 +1,6 @@
 using Database.Infrastructure;
 using DevSecops_VerticalSliceArchitecture.Features.Employees.Create;
+using DevSecops_VerticalSliceArchitecture.Features.Employees.Delete;
 using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -12,6 +13,10 @@ string connectionString = builder.Configuration.GetConnectionString("Default")
 builder.Services.AddDatabaseInfrastructure(connectionString);
 builder.Services.AddScoped<ICreateEmployeeValidator, CreateEmployeeValidator>();
 builder.Services.AddScoped<ICreateEmployeeHandler, CreateEmployeeHandler>();
+builder.Services.AddScoped<IDeleteEmployeeHandler, DeleteEmployeeHandler>();
+builder.Services.AddScoped<IDeleteEmployeeValidator, DeleteEmployeeValidator>();
+
+
 
 
 builder.Services.AddControllers();
