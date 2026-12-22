@@ -20,6 +20,30 @@ public class CreateEmployeeValidator : ICreateEmployeeValidator
 {
     public async Task<bool> IsValid(CreateEmployeeRequest request, CancellationToken cancellationToken)
     {
-        throw new NotImplementedException();
+       // firstname
+       // email
+       // age
+       if(string.IsNullOrWhiteSpace(request.Firstname))
+       {
+            return false;
+       }
+
+       if(string.IsNullOrWhiteSpace(request.Email))
+       {
+            return false;
+       }
+
+       if(!request.Email.Contains("@") || request.Email.Count('@') > 1)
+       {
+            return false;
+       }
+
+       if(request.Age < 16 || request.Age > 120)
+       {
+
+            return false;
+       }
+
+        return true;
     }
 }

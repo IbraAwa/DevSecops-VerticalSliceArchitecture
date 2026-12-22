@@ -1,4 +1,5 @@
 using System.Data.Common;
+using Database.Infrastructure.Employees;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -18,6 +19,8 @@ public static class ServiceCollectionExtensions
                 connection.Open();
                 return connection;
             });
+
+            services.AddScoped<IEmployeeRepository, EmployeeRepository>();
 
             return services;
         }

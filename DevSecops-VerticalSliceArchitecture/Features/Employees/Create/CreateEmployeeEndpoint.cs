@@ -12,6 +12,7 @@ namespace DevSecops_VerticalSliceArchitecture.Features.Employees.Create;
 // D : Delete
 
 [ApiController]
+[Route("Employee")]
 public class CreateEmployeeEndpoint : ControllerBase
 {
     private readonly ICreateEmployeeHandler _handler;
@@ -27,8 +28,15 @@ public class CreateEmployeeEndpoint : ControllerBase
         CreateEmployeeRequest request, 
         CancellationToken cancellationToken)
     {
-        CreateEmployeeResponse response = await _handler.ExecuteAsync(request, cancellationToken);
+        try
+        {
+            CreateEmployeeResponse response = await _handler.ExecuteAsync(request, cancellationToken);
 
-        return Ok();
+            return Ok(response);
+        }
+        catch (Exception ex)
+        {
+            return BadRequest(ex.Message);
+        }
     }
 }
