@@ -1,5 +1,4 @@
-﻿using Database.Infrastructure.Employees;
-using Domain.Employees;
+﻿using Domain.Employees;
 
 namespace DevSecops_VerticalSliceArchitecture.Features.Employees.Create;
 

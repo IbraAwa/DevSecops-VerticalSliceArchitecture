@@ -1,6 +1,7 @@
 ﻿using System.Data;
 using System.Data.Common;
 using System.Reflection;
+using System.Runtime.CompilerServices;
 
 namespace Tools.Database;
 
@@ -18,14 +19,14 @@ public static class DbConnectionExtensions
         DbCommand dbCommand = dbConnection.CreateCommand();
         dbCommand.CommandText = query;
 
-        if(isStoredProcedure)
+        if (isStoredProcedure)
             dbCommand.CommandType = CommandType.StoredProcedure;
 
-        if(parameters is not null)
+        if (parameters is not null)
         {
             Type type = parameters.GetType();
 
-            foreach(PropertyInfo propertyInfo in type.GetProperties().Where(p => p.CanRead))
+            foreach (PropertyInfo propertyInfo in type.GetProperties().Where(p => p.CanRead))
             {
                 DbParameter dbParameter = dbCommand.CreateParameter();
                 dbParameter.ParameterName = propertyInfo.Name;
@@ -39,21 +40,29 @@ public static class DbConnectionExtensions
 
     extension(DbConnection dbConnection)
     {
-        public int ExecuteNonQuery(string query, bool isStoredProcedure = false, object? parameters = null)
+        public async Task<int> ExecuteNonQueryAsync(
+            string query,
+            bool isStoredProcedure = false,
+            object? parameters = null,
+            CancellationToken cancellationToken = default)
         {
             EnsureValidConnection(dbConnection);
-            using DbCommand dbCommand = CreateCommand(dbConnection, query, isStoredProcedure, parameters);
-            return dbCommand.ExecuteNonQuery();
+            await using DbCommand dbCommand = CreateCommand(dbConnection, query, isStoredProcedure, parameters);
+            return await dbCommand.ExecuteNonQueryAsync(cancellationToken);
         }
 
-        public IEnumerable<TResult> ExecuteReader<TResult>(string query, Func<IDataRecord, TResult> mapper, bool isStoredProcedure = false, object? parameters = null)
+        public async IAsyncEnumerable<TResult> ExecuteReaderAsync<TResult>(
+            string query,
+            Func<IDataRecord, TResult> mapper,
+            bool isStoredProcedure = false,
+            object? parameters = null,
+            [EnumeratorCancellation] CancellationToken cancellationToken = default)
         {
             EnsureValidConnection(dbConnection);
-            using DbCommand dbCommand = CreateCommand(dbConnection, query, isStoredProcedure, parameters);
+            await using DbCommand dbCommand = CreateCommand(dbConnection, query, isStoredProcedure, parameters);
+            await using DbDataReader reader = await dbCommand.ExecuteReaderAsync(cancellationToken);
 
-            using DbDataReader reader = dbCommand.ExecuteReader();
-
-            while(reader.Read())
+            while (await reader.ReadAsync(cancellationToken))
             {
                 yield return mapper(reader);
             }

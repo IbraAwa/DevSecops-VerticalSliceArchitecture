@@ -4,18 +4,6 @@ using Tools.Database;
 
 namespace Database.Infrastructure.Employees;
 
-public interface IEmployeeRepository
-{
-    // Task sans <> 
-    // comme un void
-    public Task<int> CreateAsync(Employee employee, CancellationToken cancellationToken);
-
-    public Task<int> DeleteAsync(int id, CancellationToken cancellationToken);
-
-    public Task<bool> IsExistById(int id, CancellationToken cancellationToken);
-}
-
-
 internal class EmployeeRepository : IEmployeeRepository
 {
     private readonly DbConnection _connection;
@@ -29,7 +17,7 @@ internal class EmployeeRepository : IEmployeeRepository
     {
         // Attention méthode Async
         // mais on appel une méthode non Async
-        return _connection.ExecuteNonQuery(
+        return await _connection.ExecuteNonQueryAsync(
             "[dbo].[Employee_Create]", 
             true, 
             new { employee.Firstname, employee.Age, employee.Email});
@@ -37,19 +25,19 @@ internal class EmployeeRepository : IEmployeeRepository
 
     public async Task<int> DeleteAsync(int id, CancellationToken cancellationToken)
     {
-        return _connection.ExecuteNonQuery(
+        return await _connection.ExecuteNonQueryAsync(
             "[dbo].[Employee_Delete]",
             true,
             new { id });
     }
 
     public async Task<bool> IsExistById(int id, CancellationToken cancellationToken) {
-        Employee? employee = _connection.ExecuteReader(
+        Employee? employee = await _connection.ExecuteReaderAsync(
             $"SELECT * FROM Employee WHERE id = @id",
             (dt) => dt.ToEmployee(),
             false,
             new { id }
-            ).SingleOrDefault();
+            ).SingleOrDefaultAsync();
 
         if(employee is not null)
         {

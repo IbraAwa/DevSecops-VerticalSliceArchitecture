@@ -1,5 +1,6 @@
-using System.Data.Common;
+﻿using System.Data.Common;
 using Database.Infrastructure.Employees;
+using Domain.Employees;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.DependencyInjection;
 
